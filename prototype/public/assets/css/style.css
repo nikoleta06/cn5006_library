@@ -1,0 +1,4 @@
+/* The map needs a height, otherwise it is not visible. */
+#library-map {
+  height: 400px;
+}
