@@ -1,5 +1,9 @@
 <?php
 
+// Role ids, same as in the roles table
+const ROLE_MEMBER = 1;
+const ROLE_LIBRARIAN = 2;
+
 /**
  * Δημιουργεί ή ανακτά ένα υπάρχον session
  * με ασφαλείς ρυθμίσεις.
@@ -56,3 +60,31 @@ function require_login(string $base_path = ''): void
     exit;
 }
 
+/**
+ * Ελέγχει αν ο χρήστης είναι συνδεδεμένος και έχει
+ * τον απαιτούμενο ρόλο για πρόσβαση στη σελίδα.
+ * Αν δεν έχει τον κατάλληλο ρόλο, επιστρέφει
+ * σφάλμα 403 και τερματίζει την εκτέλεση του script.
+ *
+ * @param int $role_id Το αναγνωριστικό του απαιτούμενου ρόλου.
+ * @param string $base_path Η σχετική διαδρομή προς τον φάκελο public.
+ * @return void
+ */
+function require_role(int $role_id, string $base_path = ''): void
+{
+    // 1. The user must be logged in first
+    require_login($base_path);
+
+    // 2. If the user has the required role, allow access
+    if (isset($_SESSION['role_id']) && $_SESSION['role_id'] === $role_id) {
+        return;
+    }
+
+    // 3. Otherwise send status 403, show "Forbidden Action" and stop
+    http_response_code(403);
+
+    echo '<h1>Forbidden Action</h1>';
+    echo '<a href="' . $base_path . 'dashboard.php">Back to dashboard</a>';
+
+    exit;
+}
