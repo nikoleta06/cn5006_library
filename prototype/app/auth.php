@@ -32,3 +32,27 @@ function start_app_session(): void
     // 5. Start the session
     session_start();
 }
+
+/**
+ * Ελέγχει αν ο χρήστης είναι συνδεδεμένος.
+ * Αν δεν είναι, τον ανακατευθύνει στη σελίδα σύνδεσης
+ * και τερματίζει την εκτέλεση του script.
+ *
+ * @param string $base_path Η σχετική διαδρομή προς τον φάκελο public.
+ * @return void
+ */
+function require_login(string $base_path = ''): void
+{
+    // 1. Start or resume the session
+    start_app_session();
+
+    // 2. If the user is logged in, stop here (allow access)
+    if (isset($_SESSION['user_id'])) {
+        return;
+    }
+
+    // 3. Otherwise redirect to login.php and stop the script
+    header('Location: ' . $base_path . 'login.php');
+    exit;
+}
+
