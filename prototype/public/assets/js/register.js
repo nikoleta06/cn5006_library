@@ -56,13 +56,40 @@ function validateForm(data) {
     return isValid;
 }
 
-document.getElementById('register-form').addEventListener('submit', (event) => {
-    // Stop the default page reload
-    event.preventDefault();
-    const data = Object.fromEntries(new FormData(event.currentTarget));
+document.getElementById('register-form').addEventListener('submit', async (event) => {
+  // Stop the default page reload
+  event.preventDefault();
 
-    if (!validateForm(data)) {
-        return;
+  const data = Object.fromEntries(new FormData(event.currentTarget));
+
+  if (!validateForm(data)) {
+    return;
+  }
+
+  const button = document.getElementById('register-button');
+  button.disabled = true;
+
+  try {
+    // 1. Send the data to 'api/register.php' and keep the answer in result
+    const result = await postJson('api/register.php', data);
+
+    // 2. Show result.message in 'register-result'
+    showResult('register-result', result.message, result.success);
+
+    // 3. If it succeeded, clear the form
+    if (result.success) {
+      document.getElementById('register-form').reset();
     }
-    //Next step: send the data to the PHP API
+
+  } catch (error) {
+    // 4. Show a general connection error
+    showResult(
+      'register-result',
+      'Παρουσιάστηκε σφάλμα επικοινωνίας με τον server.',
+      false
+    );
+
+  } finally {
+    button.disabled = false;
+  }
 });

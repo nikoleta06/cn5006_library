@@ -1,0 +1,40 @@
+'use strict';
+
+/**
+ * Sends data as JSON with POST and returns the server's answer.
+ *
+ * @param {string} path The API endpoint.
+ * @param {Object} data The data to be sent.
+ * @returns {Promise<Object>} The server's JSON response.
+ */
+async function postJson(path, data) {
+  // 1. Call fetch with method, headers and body
+  const response = await fetch(path, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(data)
+  });
+
+  // 2. Return the answer as an object
+  return await response.json();
+}
+
+/**
+ * Shows a success or error message on the page.
+ *
+ * @param {string} elementId The ID of the HTML element.
+ * @param {string} message The message to display.
+ * @param {boolean} success Whether the operation was successful.
+ */
+function showResult(elementId, message, success) {
+  // 1. Find the element and write the message
+  const element = document.getElementById(elementId);
+
+  element.textContent = message;
+
+  // 2. Show it, with green or red colour
+  element.classList.remove('is-hidden', 'is-success', 'is-danger');
+  element.classList.add(success ? 'is-success' : 'is-danger');
+}

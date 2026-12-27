@@ -68,9 +68,10 @@ require_once __DIR__ . '/../includes/navbar.php';
                 <button class="button is-link" type="submit" 
                   id="register-button">Εγγραφή</button>
             </form>
-            <div id="register-result" class="notification is-hidden"
+            <div id="register-result" class="notification is-hidden mt-4"
                 role="status"></div>
         </div>
     </section>
 </main>
+<script src="assets/js/common.js" defer></script>
 <?php require_once __DIR__ . '/../includes/footer.php'; ?>
