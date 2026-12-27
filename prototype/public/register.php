@@ -2,6 +2,7 @@
 // Values used by header.php and navbar.php
 $page_title = "Εγγραφή";
 $base_path = '';
+$js_path = 'assets/js/register.js';
 
 require_once __DIR__ . '/../includes/header.php';
 require_once __DIR__ . '/../includes/navbar.php';
