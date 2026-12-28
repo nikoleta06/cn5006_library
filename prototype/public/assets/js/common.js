@@ -1,5 +1,10 @@
 'use strict';
 
+// Show a message under a field. An empty message clears it.
+function showError(fieldName, message) {
+    document.getElementById(fieldName + '-error').textContent = message;
+}
+
 /**
  * Sends data as JSON with POST and returns the server's answer.
  *
@@ -7,6 +12,7 @@
  * @param {Object} data The data to be sent.
  * @returns {Promise<Object>} The server's JSON response.
  */
+
 async function postJson(path, data) {
   // 1. Call fetch with method, headers and body
   const response = await fetch(path, {

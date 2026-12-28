@@ -1,10 +1,5 @@
 'use strict';
 
-// Show a message under a field. An empty message clears it.
-function showError(fieldName, message) {
-    document.getElementById(fieldName + '-error').textContent = message;
-}
-
 //Check all fields. Returns true only if everything is valid.
 function validateForm(data) {
     let isValid = true;
