@@ -1,15 +1,35 @@
 <?php // $base_path is '' or '../', depending on the folder of the page. ?>
 <nav class="navbar is-dark" aria-label="Κύρια πλοήγηση">
+  
   <div class="navbar-brand">
     <a class="navbar-item" href="<?= $base_path ?>index.php">Βικελαία Βιβλιοθήκη</a>
     <button type="button" class="navbar-burger" aria-label="Μενού" aria-expanded="false" aria-controls="main-menu">
       <span></span><span></span><span></span><span></span>
     </button>
   </div>
+
   <div id="main-menu" class="navbar-menu">
     <div class="navbar-end">
-      <a class="navbar-item" href="<?= $base_path ?>login.php">Σύνδεση</a>
-      <a class="navbar-item" href="<?= $base_path ?>register.php">Εγγραφή</a>
+      <?php if (isset($_SESSION['user_id'])): ?>
+        <!-- Logged-in users -->
+        <a class="navbar-item" href="<?= $base_path ?>dashboard.php">Πίνακας ελέγχου</a>
+
+        <?php if ($_SESSION['role_id'] === ROLE_MEMBER): ?>
+          <!-- Member menu -->
+          <a class="navbar-item" href="<?= $base_path ?>member/reservations.php">Οι κρατήσεις μου</a>
+          <a class="navbar-item" href="<?= $base_path ?>member/loans.php">Οι δανεισμοί μου</a>
+
+        <?php elseif ($_SESSION['role_id'] === ROLE_LIBRARIAN): ?>
+          <!-- Librarian menu -->
+          <a class="navbar-item" href="<?= $base_path ?>librarian/books.php">Διαχείριση βιβλίων</a>
+          <a class="navbar-item" href="<?= $base_path ?>librarian/loans.php">Διαχείριση δανεισμών</a>
+
+        <?php endif; ?>
+      <?php else: ?>
+        <!-- Visitors -->
+        <a class="navbar-item" href="<?= $base_path ?>login.php">Σύνδεση</a>
+        <a class="navbar-item" href="<?= $base_path ?>register.php">Εγγραφή</a>
+      <?php endif; ?>
     </div>
   </div>
 </nav>
