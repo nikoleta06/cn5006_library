@@ -33,3 +33,29 @@ function insert_user(string $username, string $email, string $password_hash, int
     // 4. Return the new id 
     return (int) $pdo->lastInsertId();
 }
+
+/**
+ * Finds a user by email. Returns the row, or false if there is none.
+ *
+ * @param string $email The user's email address.
+ * @return array|false The user's data or false if not found.
+ */
+function find_user_by_email(string $email): array|false
+{
+    // 1. Get the connection
+    $pdo = get_db_connection();
+
+    // 2. Prepare the SELECT with a placeholder
+    $stmt = $pdo->prepare(
+        'SELECT id, username, email, password_hash, role_id
+         FROM users
+         WHERE email = :email'
+    );
+
+    // 3. Execute it and return one row
+    $stmt->execute([
+        'email' => $email
+    ]);
+
+    return $stmt->fetch(PDO::FETCH_ASSOC);
+}
