@@ -25,6 +25,9 @@
           <a class="navbar-item" href="<?= $base_path ?>librarian/loans.php">Διαχείριση δανεισμών</a>
 
         <?php endif; ?>
+        <form class="navbar-item" action="<?= $base_path ?>api/logout.php" method="post">
+          <button class="button is-light" type="submit">Αποσύνδεση</button>
+        </form>
       <?php else: ?>
         <!-- Visitors -->
         <a class="navbar-item" href="<?= $base_path ?>login.php">Σύνδεση</a>

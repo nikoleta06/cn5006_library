@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../app/auth.php';
+start_app_session();
 // Values used by header.php and navbar.php
 $page_title = 'Βικελαία Δημοτική Βιβλιοθήκη';
 $css_path = 'assets/css/style.css';
