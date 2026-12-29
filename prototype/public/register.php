@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../app/auth.php';
+redirect_if_logged_in();
 // Values used by header.php and navbar.php
 $page_title = "Εγγραφή";
 $base_path = '';

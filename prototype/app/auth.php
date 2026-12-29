@@ -82,9 +82,9 @@ function require_role(int $role_id, string $base_path = ''): void
 
     // 3. Otherwise send status 403, show "Forbidden Action" and stop
     http_response_code(403);
-
-    echo '<h1>Forbidden Action</h1>';
-    echo '<a href="' . $base_path . 'dashboard.php">Back to dashboard</a>';
+    
+    $page_title = 'Forbidden Action';
+    require __DIR__ . '/../includes/forbidden.php';
 
     exit;
 }
@@ -119,5 +119,19 @@ function require_csrf(): void
             'success' => false,
             'message' => 'Μη έγκυρο CSRF token.'
         ]);
+    }
+}
+/**
+ * Sends users who are already logged in to the dashboard.
+ *
+ * @return void
+ */
+function redirect_if_logged_in(): void
+{
+    start_app_session();
+
+    if (isset($_SESSION['user_id'])) {
+        header('Location: dashboard.php');
+        exit;
     }
 }
