@@ -9,7 +9,7 @@ require_once __DIR__ . '/../includes/navbar.php';
 ?>
 <main>
     <section class="section">
-        <div class="container">
+        <div class="catalogue-card">
             <h1 class="title">Σύνδεση</h1>
 
             <form id="login-form" method="post" novalidate>
@@ -35,7 +35,7 @@ require_once __DIR__ . '/../includes/navbar.php';
                 </div>
 
                 <!--Submit button-->
-                <button class="button is-link" type="submit"
+                <button class="button site-button" type="submit"
                 id="login-button">Σύνδεση</button>
 
             </form>

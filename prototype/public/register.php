@@ -10,7 +10,7 @@ require_once __DIR__ . '/../includes/navbar.php';
 
 <main>
     <section class="section">
-        <div class="container">
+        <div class="catalogue-card">
             <h1 class="title">Εγγραφή</h1>
 
             <form id="register-form" method="post" novalidate>
@@ -65,7 +65,7 @@ require_once __DIR__ . '/../includes/navbar.php';
                     <p class="help is-danger" id="registration_code-error"></p>
                 </div>
                 <!--Submit button-->
-                <button class="button is-link" type="submit" 
+                <button class="button site-button" type="submit" 
                   id="register-button">Εγγραφή</button>
             </form>
             <div id="register-result" class="notification is-hidden mt-4"
