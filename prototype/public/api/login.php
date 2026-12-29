@@ -52,6 +52,7 @@ try {
     // 7. Start the session with a new id
     start_app_session();
     session_regenerate_id(true);
+    $_SESSION = [];
     // 8. Save user_id, username and role_id in the session
     $_SESSION['user_id'] = (int) $user['id'];
     $_SESSION['username'] = $user['username'];
