@@ -26,6 +26,7 @@
 
         <?php endif; ?>
         <form class="navbar-item" action="<?= $base_path ?>api/logout.php" method="post">
+          <input type="hidden" name="csrf_token" value="<?=htmlspecialchars(csrf_token(), ENT_QUOTES, 'UTF-8') ?>">
           <button class="button is-light" type="submit">Αποσύνδεση</button>
         </form>
       <?php else: ?>

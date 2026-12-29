@@ -88,3 +88,36 @@ function require_role(int $role_id, string $base_path = ''): void
 
     exit;
 }
+
+/**
+ * Creates a secure random CSRF token if one does not already exist
+ * in the session and returns it.
+ *
+ * @return string
+ */
+function csrf_token(): string
+{
+    if (!isset($_SESSION['csrf_token'])) {
+        $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+    }
+    return $_SESSION['csrf_token'];
+}
+
+/**
+ * Validates the CSRF token submitted with the request.
+ * Rejects the request if the token is missing or invalid.
+ * @return void
+ */
+function require_csrf(): void
+{
+    // 1. Read the token from POST
+    $token = $_POST['csrf_token'] ?? '';
+
+    // 2. Validate the token
+    if (!is_string($token) || !hash_equals(csrf_token(), $token)) {
+        send_json(403, [
+            'success' => false,
+            'message' => 'Μη έγκυρο CSRF token.'
+        ]);
+    }
+}

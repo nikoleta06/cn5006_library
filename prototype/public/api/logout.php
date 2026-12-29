@@ -12,8 +12,9 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     ]);
 }
 
-//2. Find the current session
-start_app_session();
+//2. The user must be logged in and send a valid CSRF token 
+require_login('../');
+require_csrf();
 
 //3.Empty the session data
 $_SESSION = [];
