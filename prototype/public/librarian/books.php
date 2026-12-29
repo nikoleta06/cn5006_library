@@ -6,7 +6,7 @@ require_role(ROLE_LIBRARIAN, '../');
 header('Cache-Control: no-store');
 
 // Values used by header.php and navbar.php
-$page_title = ' Διαχείριση βιβλίων';
+$page_title = 'Διαχείριση βιβλίων';
 $base_path = '../';
 
 require_once __DIR__ . '/../../includes/header.php';
