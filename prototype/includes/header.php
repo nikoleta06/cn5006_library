@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="el">
+<html lang="el" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -19,9 +19,8 @@
     crossorigin="" defer></script>
     <?php endif; ?>
 
-    <?php if (!empty($css_path)): ?>
-    <link rel="stylesheet" href="<?=htmlspecialchars($css_path, ENT_QUOTES, 'UTF-8') ?>">
-    <?php endif; ?>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="<?= $base_path ?>assets/css/style.css">   
 
     <?php if (!empty($js_path)): ?>
     <script src="<?=htmlspecialchars($js_path, ENT_QUOTES, 'UTF-8') ?>" defer></script>

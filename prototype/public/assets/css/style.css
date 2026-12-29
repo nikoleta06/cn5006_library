@@ -1,4 +1,127 @@
-/* The map needs a height, otherwise it is not visible. */
+/*  Colours of th site */
+:root {
+  --stone: #f3f5f4;
+  --ink: #17212b;
+  --paper: #f0dfb8;
+  --brick: #c8402f;
+  --leaf: #0f6b52;
+  --sky: #1f63c4;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--stone);
+  color: var(--ink);
+  font-family: 'Geologica', sans-serif;
+}
+
+/* Pushes the footer to the bottom of short pages */
+main {
+  flex: 1;
+}
+.title {
+  color: var(--ink);
+  font-weight: 700;
+}
+.navbar,
+.navbar-menu {
+  background-color: var(--leaf);
+}
+.navbar-burger {
+  color: white;
+}
+.footer {
+  padding: 2rem 1.5rem;
+  background-color: var(--ink);
+  color: white;
+}
+.home-heading {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+.home-icon {
+  width: 6rem;
+}
+.home-title {
+  font-size: 2.75rem;
+  line-height: 1.1;
+}
+.photo {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  width: 100%;
+  border-radius: 1rem;
+}
+
+/*The map needs a height, otherwise it is not visible */
 #library-map {
   height: 400px;
+  border-radius: 1rem;
+}
+
+/*Pile of books: every book is a link */
+.shelf {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  max-width: 32rem;
+  border-bottom: 0.5rem solid var(--ink);
+}
+.book {
+  width: 90%;
+  padding:1.1rem 1.5rem;
+  border-right: 1.25rem double var(--paper);
+  border-radius: 0.75rem 0.25rem 0.25rem 0.75rem;
+  color: white;
+  font-size: 1.2rem;
+  font-weight: 600;
+  transition: transform 0.3s;
+  animation: drop 0.6s ease-out backwards;
+}
+
+/*The books fall on the shelf, the bottom one first*/
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-8rem) rotate(-6deg);
+  }
+}
+
+.book:nth-last-child(2) { animation-delay: 0.15s; }
+.book:nth-last-child(3) { animation-delay: 0.3s; }
+.book:nth-last-child(4) { animation-delay: 0.45s; }
+
+.book-brick { background-color: var(--brick); }
+.book-leaf { background-color: var(--leaf); width: 100%; }
+.book-sky { background-color: var(--sky); width: 80%; }
+.book-ink { background-color: var(--ink); width: 95%; }
+
+/* The book is pulled out of the pile */
+.book:hover,
+.book:focus {
+  color: white;
+  transform: translateX(1.25rem);
+}
+
+/*phones */
+@media (max-width: 768px) {
+  .home-icon {
+    width: 4.5rem;
+  }
+  .home-title {
+    font-size: 1.9rem;
+  }
+}
+
+/*No animation for users who have turned it off on their device*/
+@media (prefers-reduced-motion: reduce) {
+  .book{
+    animation: none;
+    transition: none;
+  }
 }

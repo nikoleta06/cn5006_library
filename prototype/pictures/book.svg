@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Left page -->
+  <path fill="#c8402f" d="M30 16 C22 10 13 9 4 11 V49 C13 47 22 48 30 54 Z"/>
+  <!-- Right page -->
+  <path fill="#0f6b52" d="M34 16 C42 10 51 9 60 11 V49 C51 47 42 48 34 54 Z"/>
+</svg>
