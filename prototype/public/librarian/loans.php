@@ -10,7 +10,7 @@ $page_title = 'Διαχείριση δανεισμών';
 $base_path = '../';
 
 require_once __DIR__ . '/../../includes/header.php';
-require_once __DIR__ ..'/../../includes/navbar.php';
+require_once __DIR__ . '/../../includes/navbar.php';
 ?>
 
 <main>
