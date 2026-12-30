@@ -29,11 +29,13 @@ require_once __DIR__ . '/../includes/navbar.php';
                 <!--Password-->
                 <div class="field">
                     <label class="label" for="password">Κωδικός πρόσβασης</label>
-                    <div class="control">
+                    <div class="control password-field">
                         <input class="input" type="password" id="password"
                         name="password" autocomplete="current-password" required>
+                        <button class="eye-button" type="button" id="show-password" aria-label="Εμφάνιση κωδικού">
+                            <img id="eye-icon" src="../pictures/icons/eye.svg" alt="">
+                        </button>
                     </div>
-                    <button class="button is-small mt-2" type="button" id="show-password">Εμφάνιση κωδικού</button>
                     <p class="help is-danger" id="password-error"></p>
                 </div>
 

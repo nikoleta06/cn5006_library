@@ -47,11 +47,14 @@ function showResult(elementId, message, success) {
 
 
 // Show or hide the password
+// Show or hide the password
 const passwordInput = document.getElementById('password');
 const showButton = document.getElementById('show-password');
+const eyeIcon = document.getElementById('eye-icon');
 
 showButton.addEventListener('click', () => {
   const isHidden = passwordInput.type === 'password';
   passwordInput.type = isHidden ? 'text' : 'password';
-  showButton.textContent = isHidden ? 'Απόκρυψη κωδικού' : 'Εμφάνιση κωδικού';
+  eyeIcon.src = isHidden ? '../pictures/icons/eye-off.svg' : '../pictures/icons/eye.svg';
+  showButton.setAttribute('aria-label', isHidden ? 'Απόκρυψη κωδικού' : 'Εμφάνιση κωδικού');
 });

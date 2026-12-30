@@ -150,6 +150,31 @@ main {
   border-bottom: 0.25rem solid var(--brick);
 }
 
+/*The eye inside the password field */
+.password-field {
+  position: relative;
+}
+.password-field .input {
+  padding-right: 3rem;
+}
+.eye-button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 3rem;
+  height: 100%;
+  cursor: pointer;
+}
+.eye-button img {
+  display: block;
+  width: 1.4rem;
+  margin: 0 auto;
+}
+/* Edge adds its own eye, so we hide it */
+.password-field .input::-ms-reveal {
+  display: none;
+}
+
 /*phones */
 @media (max-width: 768px) {
   .home-icon {
