@@ -44,3 +44,14 @@ function showResult(elementId, message, success) {
   element.classList.remove('is-hidden', 'is-success', 'is-danger');
   element.classList.add(success ? 'is-success' : 'is-danger');
 }
+
+
+// Show or hide the password
+const passwordInput = document.getElementById('password');
+const showButton = document.getElementById('show-password');
+
+showButton.addEventListener('click', () => {
+  const isHidden = passwordInput.type === 'password';
+  passwordInput.type = isHidden ? 'text' : 'password';
+  showButton.textContent = isHidden ? 'Απόκρυψη κωδικού' : 'Εμφάνιση κωδικού';
+});

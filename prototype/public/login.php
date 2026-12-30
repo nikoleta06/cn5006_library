@@ -33,6 +33,7 @@ require_once __DIR__ . '/../includes/navbar.php';
                         <input class="input" type="password" id="password"
                         name="password" autocomplete="current-password" required>
                     </div>
+                    <button class="button is-small mt-2" type="button" id="show-password">Εμφάνιση κωδικού</button>
                     <p class="help is-danger" id="password-error"></p>
                 </div>
 
