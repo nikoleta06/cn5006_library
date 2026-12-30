@@ -23,8 +23,12 @@ async function postJson(path, data) {
     body: JSON.stringify(data)
   });
 
-  // 2. Return the answer as an object
-  return await response.json();
+  // 2. Read the answer as an object
+  const result = await response.json();
+
+  // 3. It is a success only if the HTTP status is also 200-299
+  result.success = response.ok && result.success === true;
+  return result;
 }
 
 /**
@@ -46,7 +50,6 @@ function showResult(elementId, message, success) {
 }
 
 
-// Show or hide the password
 // Show or hide the password
 const passwordInput = document.getElementById('password');
 const showButton = document.getElementById('show-password');
