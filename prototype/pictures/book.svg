@@ -3,4 +3,6 @@
   <path fill="#c8402f" d="M30 16 C22 10 13 9 4 11 V49 C13 47 22 48 30 54 Z"/>
   <!-- Right page -->
   <path fill="#0f6b52" d="M34 16 C42 10 51 9 60 11 V49 C51 47 42 48 34 54 Z"/>
+  <!-- Bookmark cord -->
+  <path fill="none" stroke="#e0a526" stroke-width="3" stroke-linecap="round" d="M32 12 V48 C32 54 37 54 36 61"/>
 </svg>
