@@ -41,7 +41,8 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL) || $password === '') {
 }
 try {
     // 6. Find the user and verify the password (401)
-    $user = find_user_by_email($email);
+    $user_model = new UserModel();
+    $user = $user_model->find_by_email($email);
 
     if (!$user || !password_verify($password, $user['password_hash'])) {
         send_json(401, [

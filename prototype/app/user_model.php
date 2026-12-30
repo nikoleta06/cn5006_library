@@ -2,60 +2,70 @@
 require_once __DIR__ . '/database.php';
 
 /**
- * Εισάγει έναν νέο χρήστη στον πίνακα users
- * χρησιμοποιώντας prepared statement και επιστρέφει το id του.
- * 
- * @param string $username Το όνομα χρήστη
- * @param string $email Η διεύθυνση email του χρήστη. 
- * @param string $password_hash Ο κατακερματισμένος κωδικός πρόσβασης. 
- * @param int $role_id Το αναγνωριστικό του ρόλου. 
- * @return int Το id του νέου χρήστη. 
+ * Handles the data of the users table.
  */
-function insert_user(string $username, string $email, string $password_hash, int $role_id): int
+class UserModel
 {
-    // 1. Get the database connection 
-    $pdo = get_db_connection();
+    // The database connection, used only inside this class
+    private PDO $pdo;
 
-    //2. Prepare the INSERT with named placeholders
-    $stmt = $pdo->prepare(
-        'INSERT INTO users (username, email, password_hash, role_id)
-         VALUES (:username, :email, :password_hash, :role_id)'      
-    );
+    /**
+     * Opens the database connection when the object is created.
+     *
+     * @throws PDOException If the connection fails.
+     */
+    public function __construct()
+    {
+        $this->pdo = get_db_connection();
+    }
 
-    // 3. Execute it with the values
-    $stmt->execute([
-        ':username' => $username,
-        ':email' => $email,
-        ':password_hash' => $password_hash,
-        ':role_id' => $role_id
-    ]);
+    /**
+     * Inserts a new user and returns the new id.
+     *
+     * @param string $username The username.
+     * @param string $email The user's email address.
+     * @param string $password_hash The hashed password.
+     * @param int $role_id The id of the role.
+     * @return int The id of the new user.
+     */
+    public function insert(string $username, string $email, string $password_hash, int $role_id): int
+    {
+        // 1. Prepare the INSERT with named placeholders
+        $stmt = $this->pdo->prepare(
+            'INSERT INTO users (username, email, password_hash, role_id)
+             VALUES (:username, :email, :password_hash, :role_id)'
+        );
 
-    // 4. Return the new id 
-    return (int) $pdo->lastInsertId();
-}
+        // 2. Execute it with the values
+        $stmt->execute([
+            ':username' => $username,
+            ':email' => $email,
+            ':password_hash' => $password_hash,
+            ':role_id' => $role_id
+        ]);
 
-/**
- * Finds a user by email. Returns the row, or false if there is none.
- *
- * @param string $email The user's email address.
- * @return array|false The user's data or false if not found.
- */
-function find_user_by_email(string $email): array|false
-{
-    // 1. Get the connection
-    $pdo = get_db_connection();
+        // 3. Return the new id
+        return (int) $this->pdo->lastInsertId();
+    }
 
-    // 2. Prepare the SELECT with a placeholder
-    $stmt = $pdo->prepare(
-        'SELECT id, username, email, password_hash, role_id
-         FROM users
-         WHERE email = :email'
-    );
+    /**
+     * Finds a user by email. Returns the row, or false if there is none.
+     *
+     * @param string $email The user's email address.
+     * @return array|false The user's data or false if not found.
+     */
+    public function find_by_email(string $email): array|false
+    {
+        // 1. Prepare the SELECT with a placeholder
+        $stmt = $this->pdo->prepare(
+            'SELECT id, username, email, password_hash, role_id
+             FROM users
+             WHERE email = :email'
+        );
 
-    // 3. Execute it and return one row
-    $stmt->execute([
-        'email' => $email
-    ]);
+        // 2. Execute it and return one row
+        $stmt->execute([':email' => $email]);
 
-    return $stmt->fetch(PDO::FETCH_ASSOC);
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
 }

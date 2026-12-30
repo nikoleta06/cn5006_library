@@ -92,7 +92,8 @@ $password_hash = password_hash($password, PASSWORD_DEFAULT);
 
 // 8. Insert the user: 201, or 409 for a duplicate, or 500
 try {
-    $user_id = insert_user(
+    $user_model = new UserModel();
+    $user_id = $user_model->insert(
         $username,
         $email,
         $password_hash,
