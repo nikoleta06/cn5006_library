@@ -13,17 +13,16 @@ require_once __DIR__ . '/../includes/navbar.php';
 <main>
   <!-- Welcome text and bookshelf -->
   <section class="section">
-    <div class="container">
-      <div class="columns is-vcentered">
+    <div class="container is-max-desktop">
+      <div class="columns is-variable is-6 is-vcentered">
         <div class="column">
           <div class="home-heading">
             <img class="home-icon" src="../pictures/book.svg" alt="">
             <h1 class="title home-title">Βικελαία Δημοτική Βιβλιοθήκη</h1>
           </div>
           <p class="block">
-            Είτε ψάχνετε ένα μυθιστόρημα για το βράδυ είτε ένα ήσυχο μέρος για διάβασμα,
-            εδώ θα βρείτε τη θέση σας. Δημιουργήστε λογαριασμό και γίνετε μέλος
-            της ψηφιακής μας κοινότητας.
+            Ένα μυθιστόρημα για το βράδυ ή ένα ήσυχο τραπέζι για διάβασμα;
+            Διαλέξτε ένα βιβλίο από τη στοίβα και ξεκινήστε.
           </p>
         </div>
         <div class="column">
@@ -42,19 +41,22 @@ require_once __DIR__ . '/../includes/navbar.php';
     </div>
   </section>
 
-  <!-- About the library -->
-  <section class="section" id="library">
-    <div class="container">
-      <h2 class="title">Η βιβλιοθήκη</h2>
-      <p class="block">
-        Στην καρδιά του Ηρακλείου, απέναντι από το σιντριβάνι στα Λιοντάρια,
-        η Βικελαία Βιβλιοθήκη είναι ένας τόπος για όσους αγαπούν τα βιβλία και τη γνώση.
-        Πήρε το όνομά της από τον Δημήτριο Βικέλα, που το 1908 άφησε την προσωπική του
-        βιβλιοθήκη στον Δήμο Ηρακλείου.
-      </p>
-
-      <div class="columns">
-        <div class="column">
+    <!-- About the library -->
+  <section class="section section-white" id="library">
+    <div class="container is-max-desktop">
+      <div class="columns is-variable is-6">
+        <div class="column is-5">
+          <h2 class="title">Μια δωρεά που έγινε βιβλιοθήκη</h2>
+          <p class="block">
+            Το 1908 ο Δημήτριος Βικέλας άφησε την προσωπική του βιβλιοθήκη
+            στον Δήμο Ηρακλείου. Από τα δικά του βιβλία ξεκίνησε η Βικελαία.
+          </p>
+          <p class="block">
+            Σήμερα θα τη βρείτε στην καρδιά της πόλης, απέναντι από το σιντριβάνι
+            στα Λιοντάρια, ανοιχτή σε όσους αγαπούν το διάβασμα.
+          </p>
+        </div>
+        <div class="column photos">
           <figure>
             <img class="photo" src="../pictures/library_building.jpg" alt="Η πρόσοψη της Βικελαίας Βιβλιοθήκης στο Ηράκλειο">
             <figcaption class="is-size-7">
@@ -63,8 +65,6 @@ require_once __DIR__ . '/../includes/navbar.php';
               <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>
             </figcaption>
           </figure>
-        </div>
-        <div class="column">
           <figure>
             <img class="photo" src="../pictures/reading_room.jpg" alt="Αναγνωστήριο με ράφια βιβλίων και τραπέζια μελέτης">
             <figcaption class="is-size-7">
@@ -77,11 +77,43 @@ require_once __DIR__ . '/../includes/navbar.php';
     </div>
   </section>
 
-  <!-- Map -->
-  <section class="section" id="visit">
-    <div class="container">
-      <h2 class="title">Πού θα μας βρείτε</h2>
-      <div id="library-map"></div>
+  <!-- How to become a member -->
+  <section class="section">
+    <div class="container is-max-desktop">
+      <h2 class="title">Γίνετε μέλος σε τρία βήματα</h2>
+      <ol class="columns steps">
+        <li class="column">
+          <h3 class="step-title">Πάρτε τον κωδικό</h3>
+          <p>Ζητήστε τον κωδικό εγγραφής από το προσωπικό της βιβλιοθήκης.</p>
+        </li>
+        <li class="column">
+          <h3 class="step-title">Κάντε εγγραφή</h3>
+          <p>Συμπληρώστε τα στοιχεία σας και τον κωδικό στη φόρμα εγγραφής.</p>
+        </li>
+        <li class="column">
+          <h3 class="step-title">Συνδεθείτε</h3>
+          <p>Μπείτε με το email σας και δείτε τη δική σας στοίβα βιβλίων.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Address and map -->
+  <section class="section section-white" id="visit">
+    <div class="container is-max-desktop">
+      <div class="columns is-variable is-6 is-vcentered">
+        <div class="column is-5">
+          <h2 class="title">Πού θα μας βρείτε</h2>
+          <p class="block">
+            Πλατεία Ελευθερίου Βενιζέλου (Λιοντάρια)<br>
+            Ηράκλειο Κρήτης
+          </p>
+          <a class="button site-button" href="https://www.openstreetmap.org/?mlat=35.33896&mlon=25.13335#map=17/35.33896/25.13335">Άνοιγμα στον χάρτη</a>
+        </div>
+        <div class="column">
+          <div id="library-map"></div>
+        </div>
+      </div>
     </div>
   </section>
 </main>
